@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurante Chama | Modern Portuguese Fine Dining in Porto</title>
+    
+    <!-- Critical CSS Fixes -->
+    <style>
+        html, body { 
+            overflow-x: hidden; 
+            max-width: 100%; 
+            background-color: #09090b; 
+            color: #f4f4f5;
+            font-family: 'Inter', sans-serif;
+        }
+        h1, h2, h3, h4, h5, h6, .font-serif {
+            font-family: 'Fraunces', serif;
+        }
+    </style>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#09090b',
+                        charcoal: '#18181b',
+                        gold: {
+                            DEFAULT: '#f59e0b',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        },
+                        zinc: {
+                            100: '#f4f4f5',
+                            200: '#e4e4e7',
+                            400: '#a1a1aa',
+                            800: '#27272a',
+                            900: '#18181b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body class="bg-obsidian text-zinc-100 selection:bg-gold selection:text-obsidian">
+
+    <!-- Floating Glassmorphic Pill Navbar -->
+    <header class="fixed top-4 left-0 right-0 z-50 flex justify-center px-4">
+        <nav class="flex items-center justify-between gap-6 px-6 py-3 bg-charcoal/80 backdrop-blur-md border border-zinc-800 rounded-full shadow-2xl max-w-4xl w-full">
+            <a href="#" class="font-serif text-lg font-bold tracking-wider text-gold flex items-center gap-2">
+                <i class="fa-solid fa-fire-flame-curved text-sm"></i>
+                <span data-field="business_name">Restaurante Chama</span>
+            </a>
+            <div class="hidden md:flex items-center gap-6 text-sm font-medium text-zinc-300">
+                <a href="#services" class="whitespace-nowrap hover:text-gold transition-colors" data-i18n="nav_services">Services</a>
+                <a href="#tool" class="whitespace-nowrap hover:text-gold transition-colors" data-i18n="nav_tool">Tool</a>
+                <a href="#work" class="whitespace-nowrap hover:text-gold transition-colors" data-i18n="nav_work">Work</a>
+                <a href="#reviews" class="whitespace-nowrap hover:text-gold transition-colors" data-i18n="nav_reviews">Reviews</a>
+                <a href="#contact" class="whitespace-nowrap hover:text-gold transition-colors" data-i18n="nav_contact">Contact</a>
+            </div>
+            <div class="flex items-center gap-3">
+                <button id="lang-toggle" class="text-xs font-semibold px-2.5 py-1 rounded bg-zinc-800 text-zinc-300 hover:text-gold border border-zinc-700 transition-colors">EN / PT</button>
+                <a href="#booking" class="bg-gold hover:bg-gold/90 text-obsidian text-xs font-bold px-4 py-2 rounded-full transition-all transform hover:-translate-y-0.5" data-i18n="cta_book">Reservar Mesa</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-end pb-16 pt-32 px-6 lg:px-16 overflow-hidden">
+        <!-- Cinematic Background Image with Dark Vignette -->
+        <div class="absolute inset-0 z-0">
+            <img id="hero-img" src="images/img_0.jpg" alt="Restaurante Chama Hero" class="w-full h-full object-cover scale-105 animate-pulse duration-[10000ms]">
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/60 to-obsidian/30"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-end">
+            <div class="lg:col-span-8 space-y-6" data-aos="fade-up" data-aos-duration="1000">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-charcoal/90 border border-zinc-800 text-gold text-xs font-semibold tracking-wider uppercase">
+                    <i class="fa-solid fa-location-dot"></i> <span data-field="tagline">Modern Portuguese fine dining in historic Porto</span>
+                </div>
+                <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-zinc-100 leading-[1.1]" data-field="hero_headline">
+                    Experience the authentic flavors of contemporary Porto cuisine
+                </h1>
+                <p class="text-lg text-zinc-300 max-w-2xl font-light leading-relaxed" data-field="hero_subtext">
+                    Welcome to Restaurante Chama, where traditional Portuguese ingredients meet innovative culinary artistry. Join us in the heart of Porto for an unforgettable fine dining journey.
+                </p>
+                <div class="flex flex-wrap items-center gap-4 pt-4">
+                    <a href="#booking" class="inline-flex items-center gap-3 bg-gold hover:bg-gold/90 text-obsidian font-bold px-8 py-4 rounded-none transition-all transform hover:-translate-y-1 shadow-lg border border-gold" data-i18n="cta_book">
+                        <span>Reservar Mesa</span>
+                        <i class="fa-solid fa-arrow-right-long"></i>
+                    </a>
+                    <a href="#tool" class="inline-flex items-center gap-3 bg-charcoal/80 hover:bg-charcoal text-zinc-100 font-semibold px-8 py-4 rounded-none border border-zinc-700 transition-all">
+                        <i class="fa-solid fa-wine-glass text-gold"></i>
+                        <span>Explore Pairings</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Inline Stats Strip -->
+            <div class="lg:col-span-4" data-aos="fade-left" data-aos-duration="1000">
+                <div id="stats-row" class="grid grid-cols-3 lg:grid-cols-1 gap-4 bg-charcoal/90 backdrop-blur-md p-6 border border-zinc-800 rounded-none text-inherit">
+                    <!-- Populated dynamically via app.js -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Custom WOW Widget: Douro Vintage Port & Wood-Fired Catch Pairing Sculptor -->
+    <section id="tool" class="py-24 px-6 lg:px-16 bg-zinc-900/50 relative border-t border-b border-zinc-800">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4" data-aos="fade-up">
+                <span class="text-gold text-xs font-semibold tracking-widest uppercase">Interactive Sensory Calculator</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-zinc-100">Douro Vintage Port & Wood-Fired Catch Pairing Sculptor</h2>
+                <p class="text-zinc-400">Select your wood-fired protein and flavor preference below to sculpt your bespoke Douro Valley pairing experience in real-time.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start bg-charcoal p-8 border border-zinc-800 rounded-none shadow-2xl" data-aos="fade-up" data-aos-delay="200">
+                <!-- Controls Column -->
+                <div class="lg:col-span-6 space-y-8">
+                    <!-- Protein Selection -->
+                    <div class="space-y-4">
+                        <label class="block text-sm font-semibold text-zinc-200 uppercase tracking-wider">1. Select Wood-Fired Protein</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <button type="button" class="pairing-protein-btn p-4 border border-zinc-700 bg-zinc-900/50 hover:border-gold text-left transition-all active" data-protein="Wild Sea Bass" data-base-price="38">
+                                <span class="block font-serif font-bold text-zinc-100">Wild Sea Bass</span>
+                                <span class="block text-xs text-zinc-400 mt-1">Atlantic Coast</span>
+                            </button>
+                            <button type="button" class="pairing-protein-btn p-4 border border-zinc-700 bg-zinc-900/50 hover:border-gold text-left transition-all" data-protein="Dry-Aged Arouquesa Beef" data-base-price="55">
+                                <span class="block font-serif font-bold text-zinc-100">Arouquesa Beef</span>
+                                <span class="block text-xs text-zinc-400 mt-1">Aged 45 Days</span>
+                            </button>
+                            <button type="button" class="pairing-protein-btn p-4 border border-zinc-700 bg-zinc-900/50 hover:border-gold text-left transition-all" data-protein="Charcoal-Roasted Octopus" data-base-price="42">
+                                <span class="block font-serif font-bold text-zinc-100">Roasted Octopus</span>
+                                <span class="block text-xs text-zinc-400 mt-1">Douro Estuary</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Flavor Profile Selection -->
+                    <div class="space-y-4">
+                        <label class="block text-sm font-semibold text-zinc-200 uppercase tracking-wider">2. Select Flavor Profile</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <button type="button" class="pairing-flavor-btn p-4 border border-zinc-700 bg-zinc-900/50 hover:border-gold text-left transition-all active" data-flavor="Smoky & Bold" data-char="85">
+                                <span class="block font-serif font-bold text-zinc-100">Smoky & Bold</span>
+                                <span class="block text-xs text-zinc-400 mt-1">Heavy Ember</span>
+                            </button>
+                            <button type="button" class="pairing-flavor-btn p-4 border border-zinc-700 bg-zinc-900/50 hover:border-gold text-left transition-all" data-flavor="Mineral & Saline" data-char="45">
+                                <span class="block font-serif font-bold text-zinc-100">Mineral & Saline</span>
+                                <span class="block text-xs text-zinc-400 mt-1">Ocean Breeze</span>
+                            </button>
+                            <button type="button" class="pairing-flavor-btn p-4 border border-zinc-700 bg-zinc-900/50 hover:border-gold text-left transition-all" data-flavor="Earthy & Aged" data-char="65">
+                                <span class="block font-serif font-bold text-zinc-100">Earthy & Aged</span>
+                                <span class="block text-xs text-zinc-400 mt-1">Forest Floor</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Vintage Slider -->
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center">
+                            <label class="block text-sm font-semibold text-zinc-200 uppercase tracking-wider">3. Douro Vintage Year</label>
+                            <span id="widget-vintage-display" class="text-gold font-serif font-bold text-lg">2015</span>
+                        </div>
+                        <input type="range" id="widget-vintage-slider" min="2000" max="2020" step="5" value="2015" class="w-full accent-gold bg-zinc-800 h-2 rounded-none cursor-pointer">
+                        <div class="flex justify-between text-xs text-zinc-500">
+                            <span>2000 (Reserva)</span>
+                            <span>2010</span>
+                            <span>2020 (Colheita)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Output & Calculation Column -->
+                <div class="lg:col-span-6 bg-obsidian p-8 border border-zinc-800 flex flex-col justify-between space-y-6">
+                    <div class="space-y-6">
+                        <div class="flex justify-between items-start border-b border-zinc-800 pb-4">
+                            <div>
+                                <span class="text-xs text-gold uppercase tracking-wider font-semibold">Sculpted Selection</span>
+                                <h3 id="widget-out-protein" class="font-serif text-2xl font-bold text-zinc-100 mt-1">Wild Sea Bass</h3>
+                            </div>
+                            <span id="widget-out-price" class="font-serif text-3xl font-bold text-gold">€83</span>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="bg-zinc-900 p-4 border border-zinc-800">
+                                <span class="block text-xs text-zinc-400 uppercase">Recommended Vintage</span>
+                                <span id="widget-out-wine" class="font-serif font-bold text-zinc-100 text-lg mt-1 block">Quinta do Crasto Vinha Maria Teresa 2015</span>
+                            </div>
+                            <div class="bg-zinc-900 p-4 border border-zinc-800">
+                                <span class="block text-xs text-zinc-400 uppercase">Char-Intensity Index</span>
+                                <div class="mt-2 flex items-center gap-2">
+                                    <div class="flex-1 bg-zinc-800 h-2 overflow-hidden">
+                                        <div id="widget-char-bar" class="bg-gold h-full w-[85%] transition-all duration-300"></div>
+                                    </div>
+                                    <span id="widget-out-char" class="font-bold text-gold text-sm">85%</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p id="widget-out-desc" class="text-sm text-zinc-300 italic font-light">
+                            "A magnificent synthesis of Atlantic salinity and deep Douro granite minerality, elevated by a 2015 vintage renowned for its structural elegance."
+                        </p>
+                    </div>
+
+                    <button type="button" id="widget-checkout-btn" class="w-full bg-gold hover:bg-gold/90 text-obsidian font-bold py-4 px-6 rounded-none transition-all flex items-center justify-center gap-3 shadow-lg">
+                        <i class="fa-solid fa-wine-bottle"></i>
+                        <span>Reserve Tasting Flight (€<span id="widget-btn-price">83</span>)</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seasonal Tasting Menus & À La Carte -->
+    <section id="services" class="py-24 px-6 lg:px-16 max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6" data-aos="fade-up">
+            <div>
+                <span class="text-gold text-xs font-semibold tracking-widest uppercase">Gastronomic Offerings</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-zinc-100 mt-2" data-field="offerings_title">Seasonal Tasting Menus & À La Carte</h2>
+            </div>
+            <!-- Category Filter Tabs -->
+            <div id="offering-filters" class="flex flex-wrap gap-2">
+                <button class="px-4 py-2 text-xs font-semibold uppercase tracking-wider border border-gold bg-gold text-obsidian transition-all" data-filter="all">All</button>
+            </div>
+        </div>
+
+        <div id="offerings-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Populated via app.js using tpl-offering -->
+        </div>
+    </section>
+
+    <!-- Our Gastronomic Gallery -->
+    <section id="work" class="py-24 px-6 lg:px-16 bg-zinc-900/30 border-t border-zinc-800">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4" data-aos="fade-up">
+                <span class="text-gold text-xs font-semibold tracking-widest uppercase">Visual Journey</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-zinc-100" data-field="showcase_title">Our Gastronomic Gallery</h2>
+                <p class="text-zinc-400">A glimpse into our plates, cellars, and historic Porto dining atmosphere.</p>
+            </div>
+
+            <div id="showcase-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Populated via app.js using tpl-showcase -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Chef's Philosophy (About) -->
+    <section class="py-24 px-6 lg:px-16 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-6 space-y-6" data-aos="fade-right">
+                <span class="text-gold text-xs font-semibold tracking-widest uppercase">Our Heritage</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-zinc-100" data-field="about_headline">Why Porto Clients Trust Restaurante Chama</h2>
+                <p class="text-zinc-300 leading-relaxed font-light" data-field="about_text">
+                    Nestled in the vibrant culinary scene of Porto, Restaurante Chama prides itself on delivering exceptional gastronomic experiences rooted in local tradition. Our expert chefs meticulously select the finest seasonal ingredients from regional markets to craft dishes that celebrate Portuguese heritage. We are dedicated to providing warm hospitality and impeccable service to every guest who walks through our doors.
+                </p>
+                <div class="grid grid-cols-2 gap-6 pt-4 border-t border-zinc-800">
+                    <div>
+                        <span class="block font-serif text-3xl font-bold text-gold">100%</span>
+                        <span class="text-xs text-zinc-400 uppercase tracking-wider mt-1 block">Local Douro Ingredients</span>
+                    </div>
+                    <div>
+                        <span class="block font-serif text-3xl font-bold text-gold">200+</span>
+                        <span class="text-xs text-zinc-400 uppercase tracking-wider mt-1 block">Curated Wine Cellar</span>
+                    </div>
+                </div>
+            </div>
+            <div class="lg:col-span-6" data-aos="fade-left">
+                <div class="aspect-[3/4] overflow-hidden border border-zinc-800 relative group">
+                    <img id="about-img" src="images/img_1.jpg" alt="Restaurante Chama Interior" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                    <div class="absolute inset-0 bg-gold/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="reviews" class="py-24 px-6 lg:px-16 bg-zinc-900/50 border-t border-zinc-800">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-16 space-y-4" data-aos="fade-up">
+                <span class="text-gold text-xs font-semibold tracking-widest uppercase">Client Acclaim</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-zinc-100">Praised by Critics & Connoisseurs</h2>
+                <p class="text-zinc-400">Read what guests from around the globe say about their dining experience at Restaurante Chama.</p>
+            </div>
+
+            <div id="testimonials-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Populated via app.js using tpl-testimonial -->
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ & Contact -->
+    <section id="contact" class="py-24 px-6 lg:px-16 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+            <!-- FAQs -->
+            <div class="lg:col-span-6 space-y-8" data-aos="fade-right">
+                <div>
+                    <span class="text-gold text-xs font-semibold tracking-widest uppercase">Got Questions?</span>
+                    <h2 class="font-serif text-3xl font-bold text-zinc-100 mt-2">Frequently Asked Questions</h2>
+                </div>
+                <div id="faq-list" class="space-y-4">
+                    <!-- Populated via app.js using tpl-faq -->
+                </div>
+            </div>
+
+            <!-- Booking Form & Map (#booking) -->
+            <div id="booking" class="lg:col-span-6 bg-charcoal p-8 border border-zinc-800 rounded-none shadow-2xl" data-aos="fade-left">
+                <div class="mb-6 space-y-2">
+                    <span class="text-gold text-xs font-semibold tracking-widest uppercase">Secure Your Table</span>
+                    <h3 class="font-serif text-2xl font-bold text-zinc-100">Reservation & Consultation</h3>
+                </div>
+
+                <form id="lead-form" class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold uppercase text-zinc-400 mb-1">Your Name</label>
+                            <input type="text" id="lead-name" required class="w-full bg-zinc-900 border border-zinc-700 px-4 py-3 text-zinc-100 text-sm focus:border-gold focus:outline-none rounded-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase text-zinc-400 mb-1">Phone Number</label>
+                            <input type="tel" id="lead-phone" required class="w-full bg-zinc-900 border border-zinc-700 px-4 py-3 text-zinc-100 text-sm focus:border-gold focus:outline-none rounded-none" data-field="phone">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold uppercase text-zinc-400 mb-1">Email Address</label>
+                            <input type="email" id="lead-email" required class="w-full bg-zinc-900 border border-zinc-700 px-4 py-3 text-zinc-100 text-sm focus:border-gold focus:outline-none rounded-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase text-zinc-400 mb-1">Experience / Service</label>
+                            <select id="lead-service" class="w-full bg-zinc-900 border border-zinc-700 px-4 py-3 text-zinc-100 text-sm focus:border-gold focus:outline-none rounded-none">
+                                <option>Seasonal Tasting Menu</option>
+                                <option>À La Carte Dining</option>
+                                <option>Douro Vintage Pairing Sculptor</option>
+                                <option>Private Dining Event</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-zinc-400 mb-1">Special Requests & Details</label>
+                        <textarea id="lead-details" rows="3" class="w-full bg-zinc-900 border border-zinc-700 px-4 py-3 text-zinc-100 text-sm focus:border-gold focus:outline-none rounded-none" placeholder="Dietary restrictions, anniversary notes, or pairing selections..."></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full bg-gold hover:bg-gold/90 text-obsidian font-bold py-4 px-6 rounded-none transition-all flex items-center justify-center gap-2">
+                        <span>Confirm Reservation</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
+                    <div id="lead-success" class="hidden p-4 bg-emerald-950/50 border border-emerald-800 text-emerald-300 text-xs font-medium text-center">
+                        Reservation request received successfully! We will contact you shortly to confirm your table in Porto.
+                    </div>
+                </form>
+
+                <!-- Map -->
+                <div class="mt-8 border border-zinc-800 h-48 overflow-hidden">
+                    <iframe src="https://maps.google.com/maps?q=Porto,+Portugal&output=embed" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" class="filter grayscale contrast-125 opacity-80"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-charcoal border-t border-zinc-800 pt-16 pb-28 px-6 lg:px-16 text-zinc-400">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+            <div class="space-y-4 md:col-span-2">
+                <a href="#" class="font-serif text-xl font-bold text-zinc-100 flex items-center gap-2">
+                    <i class="fa-solid fa-fire-flame-curved text-gold"></i>
+                    <span data-field="business_name">Restaurante Chama</span>
+                </a>
+                <p class="text-sm text-zinc-400 max-w-sm" data-field="tagline">Modern Portuguese fine dining in historic Porto</p>
+                <div class="flex items-center gap-4 text-zinc-300 pt-2">
+                    <a href="#" class="w-10 h-10 rounded-none bg-zinc-900 border border-zinc-800 flex items-center justify-center hover:text-gold hover:border-gold transition-colors"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-none bg-zinc-900 border border-zinc-800 flex items-center justify-center hover:text-gold hover:border-gold transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-none bg-zinc-900 border border-zinc-800 flex items-center justify-center hover:text-gold hover:border-gold transition-colors"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-none bg-zinc-900 border border-zinc-800 flex items-center justify-center hover:text-gold hover:border-gold transition-colors"><i class="fa-brands fa-x-twitter"></i></a>
+                </div>
+            </div>
+
+            <div class="space-y-4">
+                <h4 class="font-serif text-zinc-200 font-bold uppercase tracking-wider text-sm">Quick Links</h4>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#services" class="hover:text-gold transition-colors" data-i18n="nav_services">Services</a></li>
+                    <li><a href="#tool" class="hover:text-gold transition-colors" data-i18n="nav_tool">Tool</a></li>
+                    <li><a href="#work" class="hover:text-gold transition-colors" data-i18n="nav_work">Work</a></li>
+                    <li><a href="#reviews" class="hover:text-gold transition-colors" data-i18n="nav_reviews">Reviews</a></li>
+                    <li><a href="#contact" class="hover:text-gold transition-colors" data-i18n="nav_contact">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="space-y-4">
+                <h4 class="font-serif text-zinc-200 font-bold uppercase tracking-wider text-sm">Administration</h4>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="admin.html" class="text-gold hover:underline font-semibold flex items-center gap-2"><i class="fa-solid fa-lock text-xs"></i> Owner Admin Panel</a></li>
+                    <li><span class="block text-xs text-zinc-500" data-field="address">Porto, Portugal</span></li>
+                    <li><span class="block text-xs text-zinc-500" data-field="phone">+351 925 168 952</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto pt-8 border-t border-zinc-800/80 flex flex-col sm:flex-row items-center justify-between text-xs text-zinc-500 gap-4">
+            <p>&copy; <span id="current-year"></span> Restaurante Chama. All rights reserved. Built for Agency-Grade Excellence.</p>
+            <div class="flex items-center gap-6">
+                <a href="#" class="hover:text-zinc-300">Privacy Policy</a>
+                <a href="#" class="hover:text-zinc-300">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/351925168952" target="_blank" rel="noopener noreferrer" class="fixed bottom-6 right-6 z-50 w-14 h-14 bg-emerald-600 hover:bg-emerald-500 text-white rounded-full flex items-center justify-center shadow-2xl transition-all transform hover:scale-110" aria-label="WhatsApp Chat">
+        <i class="fa-brands fa-whatsapp text-2xl"></i>
+    </a>
+
+    <!-- Modal Overlay -->
+    <div id="modal-overlay" class="fixed inset-0 z-50 bg-obsidian/80 backdrop-blur-md hidden items-center justify-center p-6">
+        <div class="bg-charcoal border border-zinc-800 max-w-lg w-full p-6 relative shadow-2xl">
+            <button id="modal-close" class="absolute top-4 right-4 text-zinc-400 hover:text-zinc-100"><i class="fa-solid fa-xmark text-lg"></i></button>
+            <div id="modal-body" class="space-y-4 pt-2"></div>
+        </div>
+    </div>
+
+    <!-- Custom Per-Site Card Templates -->
+    <template id="tpl-offering">
+        <div class="bg-charcoal p-8 border border-zinc-800 rounded-none flex flex-col justify-between hover:border-gold transition-all duration-300 group">
+            <div class="space-y-4">
+                <div class="flex justify-between items-start">
+                    <span class="text-xs font-semibold text-gold tracking-widest uppercase" data-tpl="category">Category</span>
+                    <span class="font-serif font-bold text-xl text-zinc-100" data-tpl="price">€0</span>
+                </div>
+                <h3 class="font-serif text-2xl font-bold text-zinc-100 group-hover:text-gold transition-colors" data-tpl="title">Title</h3>
+                <p class="text-zinc-400 text-sm font-light leading-relaxed" data-tpl="description">Description</p>
+            </div>
+            <div class="pt-6 mt-6 border-t border-zinc-800 flex justify-between items-center">
+                <a href="#booking" data-book-service class="text-xs font-bold uppercase tracking-wider text-gold hover:underline flex items-center gap-2">
+                    <span>Select</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </template>
+
+    <template id="tpl-showcase">
+        <div class="bg-charcoal border border-zinc-800 rounded-none overflow-hidden group hover:border-gold transition-all duration-300 flex flex-col">
+            <div class="aspect-[4/3] overflow-hidden">
+                <img data-tpl="image" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" alt="Showcase Image" />
+            </div>
+            <div class="p-6 space-y-2 flex-1 flex flex-col justify-between">
+                <div>
+                    <span class="text-xs font-semibold text-gold uppercase tracking-wider" data-tpl="tag">Tag</span>
+                    <h3 class="font-serif text-xl font-bold text-zinc-100 mt-1" data-tpl="title">Title</h3>
+                </div>
+                <p class="text-xs text-zinc-400 font-light" data-tpl="subtitle">Subtitle</p>
+            </div>
+        </div>
+    </template>
+
+    <template id="tpl-testimonial">
+        <div class="bg-charcoal p-8 border border-zinc-800 rounded-none flex flex-col justify-between hover:border-gold transition-all duration-300">
+            <div class="space-y-4">
+                <div class="text-gold text-lg flex gap-1">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                </div>
+                <p class="text-zinc-300 text-sm italic font-light leading-relaxed" data-tpl="quote">Quote</p>
+            </div>
+            <div class="pt-6 mt-6 border-t border-zinc-800">
+                <h4 class="font-serif font-bold text-zinc-100" data-tpl="author">Author</h4>
+                <span class="text-xs text-gold uppercase tracking-wider" data-tpl="role">Role</span>
+            </div>
+        </div>
+    </template>
+
+    <template id="tpl-faq">
+        <details class="bg-charcoal border border-zinc-800 rounded-none p-6 group transition-all duration-300 hover:border-gold">
+            <summary class="font-serif font-bold text-zinc-100 cursor-pointer list-none flex justify-between items-center" data-tpl="q">Question</summary>
+            <p class="text-zinc-400 text-sm mt-4 font-light leading-relaxed pt-4 border-t border-zinc-800" data-tpl="a">Answer</p>
+        </details>
+    </template>
+
+    <!-- Required JSON Config & Main Script -->
+    <script id="default-config" type="application/json">
+    {
+        "tagline": "Modern Portuguese fine dining in historic Porto",
+        "hero_headline": "Experience the authentic flavors of contemporary Porto cuisine",
+        "hero_subtext": "Welcome to Restaurante Chama, where traditional Portuguese ingredients meet innovative culinary artistry. Join us in the heart of Porto for an unforgettable fine dining journey.",
+        "about_headline": "Why Porto Clients Trust Restaurante Chama",
+        "about_text": "Nestled in the vibrant culinary scene of Porto, Restaurante Chama prides itself on delivering exceptional gastronomic experiences rooted in local tradition. Our expert chefs meticulously select the finest seasonal ingredients from regional markets to craft dishes that celebrate Portuguese heritage. We are dedicated to providing warm hospitality and impeccable service to every guest who walks through our doors.",
+        "stats": [
+            {"value": "12+", "label": "Years in Porto"},
+            {"value": "480+", "label": "Clients Served"},
+            {"value": "4.8★", "label": "Client Rating"}
+        ],
+        "offerings": [
+            {
+                "title": "Seasonal Tasting Menu",
+                "category": "Tasting Menus",
+                "price": "€85",
+                "description": "A magnificent seven-course journey featuring the best seasonal catches from the Atlantic and locally sourced meats. Each course is thoughtfully paired with exquisite regional wines from the Douro Valley."
+            },
+            {
+                "title": "Signature Bacalhau à Brás",
+                "category": "À La Carte",
+                "price": "€28",
+                "description": "Our elevated interpretation of the classic Portuguese salted cod, prepared with crispy shoestring potatoes and organic eggs. Finished with fresh parsley and black olive tapenade."
+            },
+            {
+                "title": "Douro Valley Wine Pairing",
+                "category": "Beverages",
+                "price": "€45",
+                "description": "Curated selection of premier red, white, and port wines handpicked by our resident sommelier. Perfectly complements the nuanced flavors of our seasonal menu."
+            },
+            {
+                "title": "Chef's Special Tasting Experience",
+                "category": "Custom / Consultation",
+                "price": "Custom",
+                "description": "A bespoke multi-course menu tailored specifically to your dietary preferences and celebratory occasions. Enjoy a private culinary presentation crafted by our executive chef."
+            }
+        ],
+        "showcase": [
+            {
+                "title": "Atlantic Sea Bass",
+                "tag": "Fresh Catch",
+                "subtitle": "Line-caught sea bass served with samphire and citrus emulsion.",
+                "image": "images/img_2.jpg"
+            },
+            {
+                "title": "Douro Wine Cellar",
+                "tag": "Ambience",
+                "subtitle": "Our extensive cellar featuring over 200 benchmark Portuguese labels.",
+                "image": "images/img_3.jpg"
+            },
+            {
+                "title": "Pastel de Nata Deconstructed",
+                "tag": "Dessert",
+                "subtitle": "A modern take on Portugal's beloved custard tart with cinnamon gelato.",
+                "image": "images/img_4.jpg"
+            },
+            {
+                "title": "Dining Room Atmosphere",
+                "tag": "Interior",
+                "subtitle": "Elegant and intimate dining space blending rustic stone with modern design.",
+                "image": "images/img_5.jpg"
+            }
+        ],
+        "testimonials": [
+            {
+                "author": "Beatriz Silva",
+                "role": "Food Critic",
+                "quote": "Restaurante Chama offers a masterclass in modern Portuguese gastronomy right in the heart of Porto. The attention to detail in every single course is simply breathtaking."
+            },
+            {
+                "author": "Gonçalo Ferreira",
+                "role": "Local Resident",
+                "quote": "Hands down one of the finest dining experiences in Porto. The wine pairing recommendations elevate the meal to a whole new level."
+            },
+            {
+                "author": "Inês Cardoso",
+                "role": "International Traveler",
+                "quote": "An absolute must-visit when exploring Porto. The ambiance is charming, and the seasonal tasting menu is a true culinary adventure."
+            }
+        ],
+        "faqs": [
+            {
+                "q": "Do I need to make a reservation in advance at Restaurante Chama?",
+                "a": "Yes, due to our intimate seating capacity and high demand in Porto, we strongly recommend booking your table at least a week in advance through our website or phone."
+            },
+            {
+                "q": "Do you accommodate dietary restrictions and allergies?",
+                "a": "We gladly cater to vegetarian, vegan, and gluten-free dietary requirements with prior notice. Please inform us of any allergies when making your reservation."
+            },
+            {
+                "q": "Is there a dress code for dining at the restaurant?",
+                "a": "We recommend smart casual attire to match the refined yet welcoming atmosphere of our dining room."
+            }
+        ],
+        "translations_alt": {
+            "tagline": "Alta cozinha portuguesa moderna no Porto histórico",
+            "hero_headline": "Experimente os sabores autênticos da gastronomia contemporânea do Porto",
+            "hero_subtext": "Bem-vindo ao Restaurante Chama, onde os ingredientes tradicionais portugueses encontram a arte culinária inovadora. Junte-se a nós no coração do Porto para uma experiência gastronómica inesquecível.",
+            "about_headline": "Porque é que os clientes do Porto confiam no Restaurante Chama",
+            "about_text": "Situado na vibrante cena culinária do Porto, o Restaurante Chama orgulha-se de proporcionar experiências gastronómicas excecionais enraizadas na tradição local. Os nossos chefs especializados selecionam meticulosamente os melhores ingredientes sazonais nos mercados regionais para criar pratos que celebram a herança portuguesa. Dedicamo-nos a oferecer uma hospitalidade calorosa e um serviço impecável a todos os clientes que nos visitam.",
+            "offerings_title": "Menus de Degustação Sazonais e à Carta",
+            "showcase_title": "A Nossa Galeria Gastronómica",
+            "cta_book": "Reservar Mesa",
+            "nav_services": "Ementa",
+            "nav_tool": "Experiências",
+            "nav_work": "Galeria",
+            "nav_reviews": "Avaliações",
+            "nav_contact": "Contacto"
+        },
+        "business_name": "Restaurante Chama",
+        "category": "Restaurant",
+        "city": "Porto",
+        "country": "Portugal",
+        "phone": "+351 925 168 952",
+        "email": "restaurantechama@gmail.com",
+        "address": "Porto, Portugal",
+        "currency": "EUR",
+        "currency_symbol": "€",
+        "hero_image": "images/img_0.jpg",
+        "about_image": "images/img_1.jpg",
+        "promo_video": "",
+        "offerings_title": "Seasonal Tasting Menus & À La Carte",
+        "showcase_title": "Our Gastronomic Gallery",
+        "lang_alt": {
+            "enabled": true,
+            "code": "PT",
+            "name": "Português",
+            "rtl": false
+        }
+    }
+    </script>
+
+    <!-- App Logic Script -->
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // Initialize AOS
+        AOS.init({ duration: 800, once: true });
+
+        // Set Current Year
+        const yearEl = document.getElementById('current-year');
+        if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+        // Load Config
+        let config = {};
+        const configScript = document.getElementById('default-config');
+        if (configScript) {
+            try {
+                config = JSON.parse(configScript.textContent);
+            } catch (e) {
+                console.error("Error parsing JSON config", e);
+            }
+        }
+
+        // Render Dynamic Content
+        function renderContent(isPortuguese = false) {
+            const data = config;
+            const alt = data.translations_alt || {};
+
+            // Fields
+            document.querySelectorAll('[data-field]').forEach(el => {
+                const field = el.getAttribute('data-field');
+                if (data[field]) {
+                    if (isPortuguese && alt[field]) {
+                        el.textContent = alt[field];
+                    } else {
+                        el.textContent = data[field];
+                    }
+                }
+            });
+
+            // Nav & CTA translations
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (isPortuguese && alt[key]) {
+                    el.textContent = alt[key];
+                } else if (!isPortuguese && data.translations_alt && key) {
+                    // map back to default english if needed or keep original
+                    const defaultMap = {
+                        "nav_services": "Services",
+                        "nav_tool": "Tool",
+                        "nav_work": "Work",
+                        "nav_reviews": "Reviews",
+                        "nav_contact": "Contact",
+                        "cta_book": "Reservar Mesa"
+                    };
+                    if (defaultMap[key]) el.textContent = defaultMap[key];
+                }
+            });
+
+            // Hero & About Images
+            const heroImg = document.getElementById('hero-img');
+            if (heroImg && data.hero_image) heroImg.src = data.hero_image;
+
+            const aboutImg = document.getElementById('about-img');
+            if (aboutImg && data.about_image) aboutImg.src = data.about_image;
+
+            // Stats Row
+            const statsRow = document.getElementById('stats-row');
+            if (statsRow && data.stats) {
+                statsRow.innerHTML = data.stats.map(s => `
+                    <div class="text-center lg:text-left">
+                        <span class="block font-serif text-3xl font-bold text-gold">${s.value}</span>
+                        <span class="text-xs text-zinc-400 uppercase tracking-wider mt-1 block">${s.label}</span>
+                    </div>
+                `).join('');
+            }
+
+            // Offerings
+            const offeringsGrid = document.getElementById('offerings-grid');
+            const offeringFilters = document.getElementById('offering-filters');
+            const tplOffering = document.getElementById('tpl-offering');
+
+            if (offeringsGrid && tplOffering && data.offerings) {
+                const categories = ['all', ...new Set(data.offerings.map(o => o.category))];
+                
+                if (offeringFilters) {
+                    offeringFilters.innerHTML = categories.map(cat => `
+                        <button class="px-4 py-2 text-xs font-semibold uppercase tracking-wider border ${cat === 'all' ? 'border-gold bg-gold text-obsidian' : 'border-zinc-700 bg-zinc-900 text-zinc-300 hover:border-gold'} transition-all" data-filter="${cat}">
+                            ${cat}
+                        </button>
+                    `).join('');
+
+                    offeringFilters.querySelectorAll('button').forEach(btn => {
+                        btn.addEventListener('click', (e) => {
+                            offeringFilters.querySelectorAll('button').forEach(b => {
+                                b.classList.remove('border-gold', 'bg-gold', 'text-obsidian');
+                                b.classList.add('border-zinc-700', 'bg-zinc-900', 'text-zinc-300');
+                            });
+                            e.currentTarget.classList.remove('border-zinc-700', 'bg-zinc-900', 'text-zinc-300');
+                            e.currentTarget.classList.add('border-gold', 'bg-gold', 'text-obsidian');
+                            
+                            const filter = e.currentTarget.getAttribute('data-filter');
+                            renderOfferings(filter);
+                        });
+                    });
+                }
+
+                renderOfferings('all');
+            }
+
+            function renderOfferings(filter) {
+                if (!offeringsGrid || !tplOffering) return;
+                offeringsGrid.innerHTML = '';
+                const filtered = filter === 'all' ? data.offerings : data.offerings.filter(o => o.category === filter);
+                
+                filtered.forEach(o => {
+                    const clone = tplOffering.content.cloneNode(true);
+                    clone.querySelector('[data-tpl="category"]').textContent = o.category;
+                    clone.querySelector('[data-tpl="title"]').textContent = o.title;
+                    clone.querySelector('[data-tpl="description"]').textContent = o.description;
+                    clone.querySelector('[data-tpl="price"]').textContent = o.price;
+                    
+                    const bookBtn = clone.querySelector('[data-book-service]');
+                    if (bookBtn) {
+                        bookBtn.addEventListener('click', () => {
+                            const serviceSelect = document.getElementById('lead-service');
+                            if (serviceSelect) serviceSelect.value = o.title;
+                            const detailsInput = document.getElementById('lead-details');
+                            if (detailsInput) detailsInput.value = `Selected Offering: ${o.title} (${o.price})`;
+                        });
+                    }
+
+                    offeringsGrid.appendChild(clone);
+                });
+            }
+
+            // Showcase
+            const showcaseGrid = document.getElementById('showcase-grid');
+            const tplShowcase = document.getElementById('tpl-showcase');
+            if (showcaseGrid && tplShowcase && data.showcase) {
+                showcaseGrid.innerHTML = '';
+                data.showcase.forEach(item => {
+                    const clone = tplShowcase.content.cloneNode(true);
+                    clone.querySelector('[data-tpl="image"]').src = item.image;
+                    clone.querySelector('[data-tpl="tag"]').textContent = item.tag;
+                    clone.querySelector('[data-tpl="title"]').textContent = item.title;
+                    clone.querySelector('[data-tpl="subtitle"]').textContent = item.subtitle;
+                    showcaseGrid.appendChild(clone);
+                });
+            }
+
+            // Testimonials
+            const testimonialsGrid = document.getElementById('testimonials-grid');
+            const tplTestimonial = document.getElementById('tpl-testimonial');
+            if (testimonialsGrid && tplTestimonial && data.testimonials) {
+                testimonialsGrid.innerHTML = '';
+                data.testimonials.forEach(t => {
+                    const clone = tplTestimonial.content.cloneNode(true);
+                    clone.querySelector('[data-tpl="quote"]').textContent = `"${t.quote}"`;
+                    clone.querySelector('[data-tpl="author"]').textContent = t.author;
+                    clone.querySelector('[data-tpl="role"]').textContent = t.role;
+                    testimonialsGrid.appendChild(clone);
+                });
+            }
+
+            // FAQs
+            const faqList = document.getElementById('faq-list');
+            const tplFaq = document.getElementById('tpl-faq');
+            if (faqList && tplFaq && data.faqs) {
+                faqList.innerHTML = '';
+                data.faqs.forEach(f => {
+                    const clone = tplFaq.content.cloneNode(true);
+                    clone.querySelector('[data-tpl="q"]').textContent = f.q;
+                    clone.querySelector('[data-tpl="a"]').textContent = f.a;
+                    faqList.appendChild(clone);
+                });
+            }
+        }
+
+        let currentLangIsPT = false;
+        const langToggleBtn = document.getElementById('lang-toggle');
+        if (langToggleBtn) {
+            langToggleBtn.addEventListener('click', () => {
+                currentLangIsPT = !currentLangIsPT;
+                renderContent(currentLangIsPT);
+                langToggleBtn.textContent = currentLangIsPT ? "PT / EN" : "EN / PT";
+            });
+        }
+
+        renderContent(false);
+
+        // BESPOKE WOW WIDGET LOGIC: Douro Vintage Port & Wood-Fired Catch Pairing Sculptor
+        const proteinBtns = document.querySelectorAll('.pairing-protein-btn');
+        const flavorBtns = document.querySelectorAll('.pairing-flavor-btn');
+        const vintageSlider = document.getElementById('widget-vintage-slider');
+        const vintageDisplay = document.getElementById('widget-vintage-display');
+        
+        const outProtein = document.getElementById('widget-out-protein');
+        const outPrice = document.getElementById('widget-out-price');
+        const outWine = document.getElementById('widget-out-wine');
+        const outChar = document.getElementById('widget-out-char');
+        const charBar = document.getElementById('widget-char-bar');
+        const outDesc = document.getElementById('widget-out-desc');
+        const btnPrice = document.getElementById('widget-btn-price');
+        const checkoutBtn = document.getElementById('widget-checkout-btn');
+
+        let selectedProteinData = { name: "Wild Sea Bass", basePrice: 38 };
+        let selectedFlavorData = { name: "Smoky & Bold", char: 85 };
+        let selectedVintage = 2015;
+
+        const wineDatabase = {
+            "Wild Sea Bass": {
+                "Smoky & Bold": "Quinta do Crasto Vinha Maria Teresa",
+                "Mineral & Saline": "Niepoort Redoma Branco",
+                "Earthy & Aged": "Wine & Soul Guru"
+            },
+            "Dry-Aged Arouquesa Beef": {
+                "Smoky & Bold": "Barca-Velha Reserva Especial",
+                "Mineral & Saline": "Quinta do Vallado Reserva",
+                "Earthy & Aged": "Vale D. Maria VVV"
+            },
+            "Charcoal-Roasted Octopus": {
+                "Smoky & Bold": "Quinta da Romaneira Vintage Port",
+                "Mineral & Saline": "Pintas Character",
+                "Earthy & Aged": "Quinta do Noval Nacional"
+            }
+        };
+
+        function updateWidget() {
+            const calculatedPrice = selectedProteinData.basePrice + (selectedVintage - 2000) + (selectedFlavorData.char > 70 ? 25 : 15);
+            
+            outProtein.textContent = `${selectedProteinData.name} (${selectedFlavorData.name})`;
+            outPrice.textContent = `€${calculatedPrice}`;
+            btnPrice.textContent = calculatedPrice;
+            
+            const wineName = wineDatabase[selectedProteinData.name]?.[selectedFlavorData.name] || "Quinta do Crasto Reserva";
+            outWine.textContent = `${wineName} ${selectedVintage}`;
+            
+            outChar.textContent = `${selectedFlavorData.char}%`;
+            charBar.style.width = `${selectedFlavorData.char}%`;
+
+            outDesc.textContent = `"A peerless gastronomic creation marrying the intense wood-fired essence of ${selectedProteinData.name.toLowerCase()} with the exceptional structure of ${wineName} ${selectedVintage}."`;
+        }
+
+        proteinBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                proteinBtns.forEach(b => b.classList.remove('border-gold', 'bg-zinc-900'));
+                proteinBtns.forEach(b => b.classList.add('border-zinc-700', 'bg-zinc-900/50'));
+                e.currentTarget.classList.remove('border-zinc-700', 'bg-zinc-900/50');
+                e.currentTarget.classList.add('border-gold', 'bg-zinc-900');
+                
+                selectedProteinData = {
+                    name: e.currentTarget.getAttribute('data-protein'),
+                    basePrice: parseInt(e.currentTarget.getAttribute('data-base-price'))
+                };
+                updateWidget();
+            });
+        });
+
+        flavorBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                flavorBtns.forEach(b => b.classList.remove('border-gold', 'bg-zinc-900'));
+                flavorBtns.forEach(b => b.classList.add('border-zinc-700', 'bg-zinc-900/50'));
+                e.currentTarget.classList.remove('border-zinc-700', 'bg-zinc-900/50');
+                e.currentTarget.classList.add('border-gold', 'bg-zinc-900');
+                
+                selectedFlavorData = {
+                    name: e.currentTarget.getAttribute('data-flavor'),
+                    char: parseInt(e.currentTarget.getAttribute('data-char'))
+                };
+                updateWidget();
+            });
+        });
+
+        if (vintageSlider) {
+            vintageSlider.addEventListener('input', (e) => {
+                selectedVintage = parseInt(e.target.value);
+                if (vintageDisplay) vintageDisplay.textContent = selectedVintage;
+                updateWidget();
+            });
+        }
+
+        if (checkoutBtn) {
+            checkoutBtn.addEventListener('click', () => {
+                const detailsInput = document.getElementById('lead-details');
+                const serviceSelect = document.getElementById('lead-service');
+                const calculatedPrice = selectedProteinData.basePrice + (selectedVintage - 2000) + (selectedFlavorData.char > 70 ? 25 : 15);
+                
+                if (serviceSelect) serviceSelect.value = "Douro Vintage Pairing Sculptor";
+                if (detailsInput) {
+                    detailsInput.value = `Sculpted Pairing: ${selectedProteinData.name} | Flavor: ${selectedFlavorData.name} | Vintage: ${selectedVintage} | Wine: ${outWine.textContent} | Total: €${calculatedPrice}`;
+                }
+                
+                const bookingSection = document.getElementById('booking');
+                if (bookingSection) {
+                    bookingSection.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        }
+
+        // Initialize first state
+        if (proteinBtns.length > 0) proteinBtns[0].click();
+        if (flavorBtns.length > 0) flavorBtns[0].click();
+
+        // Lead Form Handler
+        const leadForm = document.getElementById('lead-form');
+        const leadSuccess = document.getElementById('lead-success');
+        if (leadForm) {
+            leadForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                if (leadSuccess) {
+                    leadSuccess.classList.remove('hidden');
+                    leadForm.reset();
+                    setTimeout(() => leadSuccess.classList.add('hidden'), 6000);
+                }
+            });
+        }
+
+        // Modal triggers
+        const modalOverlay = document.getElementById('modal-overlay');
+        const modalClose = document.getElementById('modal-close');
+        if (modalClose && modalOverlay) {
+            modalClose.addEventListener('click', () => modalOverlay.classList.add('hidden'));
+            modalOverlay.addEventListener('click', (e) => {
+                if (e.target === modalOverlay) modalOverlay.classList.add('hidden');
+            });
+        }
+    });
+    </script>
+</body>
+</html>

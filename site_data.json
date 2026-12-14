@@ -1,0 +1,148 @@
+{
+  "tagline": "Modern Portuguese fine dining in historic Porto",
+  "hero_headline": "Experience the authentic flavors of contemporary Porto cuisine",
+  "hero_subtext": "Welcome to Restaurante Chama, where traditional Portuguese ingredients meet innovative culinary artistry. Join us in the heart of Porto for an unforgettable fine dining journey.",
+  "about_headline": "Why Porto Clients Trust Restaurante Chama",
+  "about_text": "Nestled in the vibrant culinary scene of Porto, Restaurante Chama prides itself on delivering exceptional gastronomic experiences rooted in local tradition. Our expert chefs meticulously select the finest seasonal ingredients from regional markets to craft dishes that celebrate Portuguese heritage. We are dedicated to providing warm hospitality and impeccable service to every guest who walks through our doors.",
+  "stats": [
+    {
+      "value": "12+",
+      "label": "Years in Porto"
+    },
+    {
+      "value": "480+",
+      "label": "Clients Served"
+    },
+    {
+      "value": "4.8\u2605",
+      "label": "Client Rating"
+    }
+  ],
+  "offerings": [
+    {
+      "title": "Seasonal Tasting Menu",
+      "category": "Tasting Menus",
+      "price": "\u20ac85",
+      "description": "A magnificent seven-course journey featuring the best seasonal catches from the Atlantic and locally sourced meats. Each course is thoughtfully paired with exquisite regional wines from the Douro Valley."
+    },
+    {
+      "title": "Signature Bacalhau \u00e0 Br\u00e1s",
+      "category": "\u00c0 La Carte",
+      "price": "\u20ac28",
+      "description": "Our elevated interpretation of the classic Portuguese salted cod, prepared with crispy shoestring potatoes and organic eggs. Finished with fresh parsley and black olive tapenade."
+    },
+    {
+      "title": "Douro Valley Wine Pairing",
+      "category": "Beverages",
+      "price": "\u20ac45",
+      "description": "Curated selection of premier red, white, and port wines handpicked by our resident sommelier. Perfectly complements the nuanced flavors of our seasonal menu."
+    },
+    {
+      "title": "Chef's Special Tasting Experience",
+      "category": "Custom / Consultation",
+      "price": "Custom / Consultation",
+      "description": "A bespoke multi-course menu tailored specifically to your dietary preferences and celebratory occasions. Enjoy a private culinary presentation crafted by our executive chef."
+    }
+  ],
+  "showcase": [
+    {
+      "title": "Atlantic Sea Bass",
+      "tag": "Fresh Catch",
+      "subtitle": "Line-caught sea bass served with samphire and citrus emulsion.",
+      "image": "images/img_2.jpg"
+    },
+    {
+      "title": "Douro Wine Cellar",
+      "tag": "Ambience",
+      "subtitle": "Our extensive cellar featuring over 200 benchmark Portuguese labels.",
+      "image": "images/img_3.jpg"
+    },
+    {
+      "title": "Pastel de Nata Deconstructed",
+      "tag": "Dessert",
+      "subtitle": "A modern take on Portugal's beloved custard tart with cinnamon gelato.",
+      "image": "images/img_4.jpg"
+    },
+    {
+      "title": "Dining Room Atmosphere",
+      "tag": "Interior",
+      "subtitle": "Elegant and intimate dining space blending rustic stone with modern design.",
+      "image": "images/img_5.jpg"
+    }
+  ],
+  "testimonials": [
+    {
+      "author": "Beatriz Silva",
+      "role": "Food Critic",
+      "quote": "Restaurante Chama offers a masterclass in modern Portuguese gastronomy right in the heart of Porto. The attention to detail in every single course is simply breathtaking."
+    },
+    {
+      "author": "Gon\u00e7alo Ferreira",
+      "role": "Local Resident",
+      "quote": "Hands down one of the finest dining experiences in Porto. The wine pairing recommendations elevate the meal to a whole new level."
+    },
+    {
+      "author": "In\u00eas Cardoso",
+      "role": "International Traveler",
+      "quote": "An absolute must-visit when exploring Porto. The ambiance is charming, and the seasonal tasting menu is a true culinary adventure."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Do I need to make a reservation in advance at Restaurante Chama?",
+      "label": "Booking"
+    },
+    {
+      "a": "Yes, due to our intimate seating capacity and high demand in Porto, we strongly recommend booking your table at least a week in advance through our website or phone."
+    },
+    {
+      "q": "Do you accommodate dietary restrictions and allergies?",
+      "label": "Menu"
+    },
+    {
+      "a": "We gladly cater to vegetarian, vegan, and gluten-free dietary requirements with prior notice. Please inform us of any allergies when making your reservation."
+    },
+    {
+      "q": "Is there a dress code for dining at the restaurant?",
+      "label": "General"
+    },
+    {
+      "a": "We recommend smart casual attire to match the refined yet welcoming atmosphere of our dining room."
+    }
+  ],
+  "translations_alt": {
+    "tagline": "Alta cozinha portuguesa moderna no Porto hist\u00f3rico",
+    "hero_headline": "Experimente os sabores aut\u00eanticos da gastronomia contempor\u00e2nea do Porto",
+    "hero_subtext": "Bem-vindo ao Restaurante Chama, onde os ingredientes tradicionais portugueses encontram a arte culin\u00e1ria inovadora. Junte-se a n\u00f3s no cora\u00e7\u00e3o do Porto para uma experi\u00eancia gastron\u00f3mica inesquec\u00edvel.",
+    "about_headline": "Porque \u00e9 que os clientes do Porto confiam no Restaurante Chama",
+    "about_text": "Situado na vibrante cena culin\u00e1ria do Porto, o Restaurante Chama orgulha-se de proporcionar experi\u00eancias gastron\u00f3micas excecionais enraizadas na tradi\u00e7\u00e3o local. Os nossos chefs especializados selecionam meticulosamente os melhores ingredientes sazonais nos mercados regionais para criar pratos que celebram a heran\u00e7a portuguesa. Dedicamo-nos a oferecer uma hospitalidade calorosa e um servi\u00e7o impec\u00e1vel a todos os clientes que nos visitam.",
+    "offerings_title": "Menus de Degusta\u00e7\u00e3o Sazonais e \u00e0 Carta",
+    "showcase_title": "A Nossa Galeria Gastron\u00f3mica",
+    "cta_book": "Reservar Mesa",
+    "nav_services": "Ementa",
+    "nav_tool": "Experi\u00eancias",
+    "nav_work": "Galeria",
+    "nav_reviews": "Avalia\u00e7\u00f5es",
+    "nav_contact": "Contacto"
+  },
+  "business_name": "Restaurante Chama",
+  "category": "Restaurant",
+  "city": "Porto",
+  "country": "Portugal",
+  "phone": "+351 925 168 952",
+  "email": "restaurantechama@gmail.com",
+  "address": "Porto, Portugal",
+  "currency": "EUR",
+  "currency_symbol": "\u20ac",
+  "hero_image": "images/img_0.jpg",
+  "about_image": "images/img_1.jpg",
+  "promo_video": "",
+  "offerings_title": "Seasonal Tasting Menus & \u00c0 La Carte",
+  "showcase_title": "Our Gastronomic Gallery",
+  "lang_alt": {
+    "enabled": true,
+    "code": "PT",
+    "name": "Portugu\u00eas",
+    "rtl": false
+  }
+}
